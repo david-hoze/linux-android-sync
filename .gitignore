@@ -3,3 +3,4 @@ build/
 .kotlin/
 __pycache__/
 /android/local.properties
+/CLAUDE.local.md

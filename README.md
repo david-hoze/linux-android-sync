@@ -34,6 +34,12 @@ linux/clip_sync.py install
 
 `linux/clip_sync.py uninstall` undoes that, and `linux/clip_sync.py run` receives in the foreground. If you move the folder, run `install` again. The log is in `journalctl --user -u clip-sync`.
 
+## If it doesn't work
+
+- **"Can't reach the computer"**: check that the cable is in, that `adb devices` lists the phone as `device`, and that `systemctl --user status clip-sync` says it is running.
+- **`adb devices` says `unauthorized`**: unlock the phone and allow USB debugging from this computer.
+- **`INSTALL_FAILED_USER_RESTRICTED` when installing**: some phones ask for confirmation on their screen, and cancel if you don't tap Install in time.
+
 ## How it works
 
 When a phone is plugged in, the receiver uses `adb reverse` to link a socket name on the phone to a Unix socket on the computer that only your user can reach. The app checks that adb is what it is connected to before it sends anything. Other apps on the phone could also connect to that name while the phone is plugged in, and so set the computer's clipboard, but they can't read it.
