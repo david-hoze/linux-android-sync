@@ -1,10 +1,11 @@
 # Clip Sync
 
-Sends text from an Android phone's clipboard to a Linux computer's over USB. README.md covers use, setup and how it works.
+Sends text from an Android phone's clipboard to a Linux computer's over USB, and files from the computer to the phone's Downloads. README.md covers use, setup and how it works.
 
 ## Layout
 
 - `linux/clip_sync.py`: the receiver, its systemd user service (`install`), and the description of the message format (its docstring). Standard library and PyGObject only.
+- `linux/send_file.py`: sends files to the phone with `adb push`, and adds "Send to Phone" to the Scripts menu in GNOME Files (`--install`). Doesn't involve the app or the receiver.
 - `android/`: the app, a standalone Gradle project. Plain Android views in Kotlin, with no library dependencies.
   - `Computer.kt`: the phone's side of the messages. Keep it in step with the docstring in `clip_sync.py`.
   - `SendActivity.kt`: invisible; every way of sending ends here.
@@ -38,5 +39,6 @@ There are no automated tests in the repo.
 ## Status
 
 - Checked on an Android 13 phone with Ubuntu, GNOME 50 on Wayland: a shared text arrives intact (Hebrew included), and the installed service has received text from the phone and set the clipboard.
-- Not confirmed: the tile itself, and replugging the phone while the service runs.
-- Not done: images, and sending from the computer to the phone.
+- `send_file.py` checked on the same phone: files (50 MB, Hebrew and special characters in names), a folder, and a name already taken.
+- Not confirmed: clicking Send to Phone in GNOME Files (its script was run from a shell), the tile itself, and replugging the phone while the service runs.
+- Not done: images from the phone's clipboard, and sending the computer's clipboard to the phone.

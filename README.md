@@ -1,6 +1,6 @@
 # Clip Sync
 
-Sends text from an Android phone's clipboard to a Linux computer's, over the USB cable. No network is used, and the app has no network permission.
+Sends text from an Android phone's clipboard to a Linux computer's, over the USB cable, and files from the computer to the phone's Downloads. No network is used, and the app has no network permission.
 
 ## Use
 
@@ -10,7 +10,17 @@ With the phone plugged in, do any of these, then paste on the computer:
 - Select text and pick **Send to Linux** from its menu.
 - Share text to **Send to Linux**.
 
-It takes a tap each time because Android 10 and later don't let background apps read the clipboard. Only text is sent, up to 4 MB, and only from the phone to the computer.
+It takes a tap each time because Android 10 and later don't let background apps read the clipboard. Only text is sent this way, up to 4 MB, and only from the phone to the computer.
+
+### Send files to the phone
+
+In GNOME Files, right-click a file or folder and pick **Scripts > Send to Phone**. A notification says when it is in the phone's Downloads. Or in a terminal:
+
+```
+linux/send_file.py photo.jpg notes.pdf
+```
+
+A file already on the phone is never replaced: the new one is named like `photo (1).jpg`. This only needs `adb` and USB debugging, not the app or the receiver. Add the menu entry with `linux/send_file.py --install`, and again if you move the folder; `--uninstall` removes it.
 
 ## Set up
 
