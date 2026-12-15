@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clip Sync</string>
+    <string name="send">Send to Linux</string>
+    <string name="send_clipboard">Send clipboard</string>
+    <string name="add_tile">Add the Quick Settings tile</string>
+    <string name="how">With the phone plugged into the computer, copy something and tap the “Send to Linux” tile in Quick Settings.\n\nOr select text and pick “Send to Linux” from its menu, or share text to it.</string>
+    <string name="empty">There is no text on the clipboard</string>
+    <string name="too_long">That text is too long to send</string>
+    <string name="sent">Copied to Linux</string>
+    <string name="unreachable">Can’t reach the computer. Is the cable in, USB debugging on, and clip_sync.py running?</string>
+</resources>
