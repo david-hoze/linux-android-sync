@@ -1,6 +1,6 @@
 # Clip Sync
 
-Sends text from an Android phone's clipboard to a Linux computer's, over the USB cable, and files from the computer to the phone's Downloads. No network is used, and the app has no network permission.
+Sends text from an Android phone's clipboard to a Linux computer's, over the USB cable, and files from the computer to the phone's Downloads. The clipboard and files never use the network. The one exception is the app's Song Studio download (below), which fetches that app's newest build from GitHub.
 
 ## Use
 
@@ -21,6 +21,10 @@ linux/send_file.py photo.jpg notes.pdf
 ```
 
 A file already on the phone is never replaced: the new one is named like `photo (1).jpg`. This only needs `adb` and USB debugging, not the app or the receiver. Add the menu entry with `linux/send_file.py --install`, and again if you move the folder; `--uninstall` removes it.
+
+### Install Song Studio's newest build
+
+Clip Sync can install the newest build of Song Studio straight from GitHub, without the cable: open Clip Sync, paste a GitHub token, tap **Save the token**, then **Install the newest build**. Android asks once to let Clip Sync install apps, and each time to confirm the install. The token should be a fine-grained one for the song-studio repository only, with the permission **Actions: read**. It is kept in the app's private storage and sent only to api.github.com.
 
 ## Set up
 

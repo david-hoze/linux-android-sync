@@ -9,11 +9,15 @@ Sends text from an Android phone's clipboard to a Linux computer's over USB, and
 - `android/`: the app, a standalone Gradle project. Plain Android views in Kotlin, with no library dependencies.
   - `Computer.kt`: the phone's side of the messages. Keep it in step with the docstring in `clip_sync.py`.
   - `SendActivity.kt`: invisible; every way of sending ends here.
-  - `SendTile.kt`: the Quick Settings tile. `MainActivity.kt`: instructions and the button that adds the tile.
+  - `SendTile.kt`: the Quick Settings tile. `MainActivity.kt`: instructions, the button that adds the tile, and the
+    Song Studio download.
+  - `AppDownload.kt`: downloads the newest Song Studio build (the `app-debug` artifact of david-hoze/song-studio's
+    GitHub Actions) and installs it with Android's PackageInstaller.
 
 ## Decisions
 
-- USB only, not Wi-Fi: the owner asked for this. The app has no INTERNET permission, and the receiver skips phones that adb reaches over Wi-Fi. A networked, paired and encrypted version was dropped for it.
+- The clipboard and files go over USB only, not Wi-Fi: the owner asked for this. The receiver skips phones that adb reaches over Wi-Fi. A networked, paired and encrypted version was dropped for it.
+- The app has INTERNET (and REQUEST_INSTALL_PACKAGES) only for the Song Studio download, which the owner asked for (2026-12-16): installing the newest cloud build without the cable. It talks only to api.github.com with a fine-grained token (Actions: read, song-studio only) kept in the app's private storage; the file itself comes by GitHub's short-lived redirect, without the token.
 - Each send takes a tap. Android 10+ only lets the focused app read the clipboard, so `SendActivity` reads it in `onWindowFocusChanged`, not in `onCreate`.
 - The app checks that the socket's peer is adb (uid 2000 or 0) before sending. With the cable out, any app could listen under that name.
 - The receiver forces `GDK_BACKEND=x11`. On GNOME Wayland a windowless program can't set the clipboard, but through XWayland it can.

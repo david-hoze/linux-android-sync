@@ -9,4 +9,9 @@
     <string name="too_long">That text is too long to send</string>
     <string name="sent">Copied to Linux</string>
     <string name="unreachable">Can’t reach the computer. Is the cable in, USB debugging on, and clip_sync.py running?</string>
+    <string name="download_title">Song Studio from GitHub</string>
+    <string name="download_how">Installs the newest Song Studio build from GitHub, over the internet: no cable needed. It needs a GitHub token that can read the repository’s builds (a fine-grained token for david-hoze/song-studio only, with “Actions: read”).</string>
+    <string name="token_hint">GitHub token</string>
+    <string name="save_token">Save the token</string>
+    <string name="install_latest">Install the newest build</string>
 </resources>
